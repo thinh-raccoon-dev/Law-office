@@ -6,6 +6,7 @@ import { CourtroomShowcase } from './CourtroomShowcase';
 import { NoirPracticeAndMatters } from './NoirPracticeAndMatters';
 import { NoirProcessAndTeam } from './NoirProcessAndTeam';
 import { NoirConsultationAndFooter } from './NoirConsultationAndFooter';
+import { prefersReducedMotion } from './motion';
 import styles from './NoirEdition.module.css';
 
 export function NoirEdition() {
@@ -14,23 +15,48 @@ export function NoirEdition() {
   const [cursorVisible, setCursorVisible] = useState<boolean>(false);
 
   const glowRef = useRef<HTMLDivElement | null>(null);
-  const rafRef = useRef<number | null>(null);
-  const coordsRef = useRef<{ x: number; y: number }>({ x: -999, y: -999 });
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
+    let rafId: number | null = null;
+    let initialized = false;
+    const target = { x: -999, y: -999 };
+    const current = { x: -999, y: -999 };
+
+    const animate = () => {
+      const dx = target.x - current.x;
+      const dy = target.y - current.y;
+
+      current.x += dx * 0.14;
+      current.y += dy * 0.14;
+
+      if (glowRef.current) {
+        glowRef.current.style.transform = `translate3d(${(current.x - 100).toFixed(1)}px, ${(current.y - 100).toFixed(1)}px, 0)`;
+      }
+
+      if (Math.abs(dx) > 0.2 || Math.abs(dy) > 0.2) {
+        rafId = window.requestAnimationFrame(animate);
+      } else {
+        rafId = null;
+      }
+    };
+
     const handlePointerMove = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') return;
-      coordsRef.current = { x: event.clientX, y: event.clientY };
-      setCursorVisible(true);
+      target.x = event.clientX;
+      target.y = event.clientY;
 
-      if (rafRef.current !== null) return;
-      rafRef.current = window.requestAnimationFrame(() => {
-        if (glowRef.current) {
-          const { x, y } = coordsRef.current;
-          glowRef.current.style.transform = `translate3d(${x - 100}px, ${y - 100}px, 0)`;
-        }
-        rafRef.current = null;
-      });
+      if (!initialized) {
+        current.x = target.x;
+        current.y = target.y;
+        initialized = true;
+      }
+
+      setCursorVisible(true);
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(animate);
+      }
     };
 
     const handlePointerLeave = () => {
@@ -42,8 +68,8 @@ export function NoirEdition() {
     return () => {
       window.removeEventListener('pointermove', handlePointerMove);
       document.removeEventListener('pointerleave', handlePointerLeave);
-      if (rafRef.current !== null) {
-        window.cancelAnimationFrame(rafRef.current);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
       }
     };
   }, []);

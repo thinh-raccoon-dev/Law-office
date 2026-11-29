@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { CheckCircle2, Clock, Mail, MapPin, Phone, Shield } from 'lucide-react';
 import { FIRM_INFO, NAV_LINKS, PRACTICE_AREAS } from '../../data/firmData';
 import { NoirBrandMark } from './NoirBrandMark';
+import { GoldDustCanvas } from './GoldDustCanvas';
+import { Reveal } from './motion';
 import styles from './NoirConsultationAndFooter.module.css';
 
 interface NoirConsultationAndFooterProps {
@@ -134,11 +136,12 @@ export function NoirConsultationAndFooter({
             className={styles.hallImg}
           />
           <div className={styles.hallOverlay} />
+          <GoldDustCanvas className={styles.dustCanvas} count={26} />
         </div>
 
         <div className={`container ${styles.consultContent}`}>
           <div className={styles.layout}>
-            <div className={styles.infoColumn}>
+            <Reveal className={styles.infoColumn}>
               <h2 className={styles.heading}>Đặt lịch tư vấn sơ bộ cùng luật sư thành viên</h2>
               <p className={styles.lead}>
                 Chia sẻ ngắn gọn tình huống pháp lý của bạn. Bộ phận điều phối sẽ kiểm tra xung đột
@@ -198,9 +201,9 @@ export function NoirConsultationAndFooter({
                   lợi ích.
                 </p>
               </div>
-            </div>
+            </Reveal>
 
-            <div className={styles.formPanel}>
+            <Reveal delayMs={80} className={styles.formPanel}>
               {submittedRef ? (
                 <div className={styles.confirmation} role="status" aria-live="polite">
                   <CheckCircle2 size={32} strokeWidth={1.75} className={styles.confirmIcon} />
@@ -383,7 +386,7 @@ export function NoirConsultationAndFooter({
                   </button>
                 </form>
               )}
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

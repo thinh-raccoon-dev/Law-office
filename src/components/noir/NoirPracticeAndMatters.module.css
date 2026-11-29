@@ -173,7 +173,24 @@
   color: var(--n-text-display);
 }
 
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.panelEnter {
+  animation: panelEnter 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
 .goldActionBtn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -182,14 +199,38 @@
   background: var(--n-gold-foil);
   color: var(--n-text-on-gold);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 700;
   border-radius: var(--radius-xs);
   box-shadow: var(--n-shadow-gold);
-  transition: filter var(--duration-fast) var(--ease-standard);
+  transition:
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    filter var(--duration-fast) var(--ease-standard);
+}
+
+.goldActionBtn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 252, 240, 0.55) 50%,
+    transparent 80%
+  );
+  transform: translateX(-125%);
+  transition: transform 520ms var(--ease-standard);
 }
 
 .goldActionBtn:hover {
   filter: brightness(1.07);
+}
+
+.goldActionBtn:hover::after {
+  transform: translateX(125%);
+}
+
+.goldActionBtn:active {
+  transform: scale(0.975);
 }
 
 /* Selected Matters */
@@ -218,9 +259,15 @@
   background-color: var(--n-bg-surface);
   border: 1px solid var(--n-border-subtle);
   border-radius: var(--radius-xs);
-  transition: background-color var(--duration-fast) var(--ease-standard),
+  transition:
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color var(--duration-fast) var(--ease-standard),
     border-color var(--duration-fast) var(--ease-standard),
     color var(--duration-fast) var(--ease-standard);
+}
+
+.filterBtn:active {
+  transform: scale(0.97);
 }
 
 .filterBtn:hover {

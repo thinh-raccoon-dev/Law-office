@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
 import { FIRM_INFO, NAV_LINKS } from '../../data/firmData';
 import { NoirBrandMark } from './NoirBrandMark';
+import { ScrollGoldRail } from './motion';
 import styles from './NoirHeader.module.css';
 
 interface NoirHeaderProps {
@@ -77,6 +78,8 @@ export function NoirHeader({ onBookClick }: NoirHeaderProps) {
           <Menu size={22} strokeWidth={1.75} />
         </button>
       </div>
+
+      <ScrollGoldRail />
 
       {menuOpen && (
         <div

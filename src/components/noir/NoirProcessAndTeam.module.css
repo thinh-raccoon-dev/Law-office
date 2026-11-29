@@ -56,6 +56,7 @@
 
 .stepCard {
   position: relative;
+  height: 100%;
   display: flex;
   flex-direction: column;
   padding: 1.5rem 1.4rem;
@@ -63,13 +64,20 @@
   border: 1px solid var(--n-border-subtle);
   border-top: 2px solid var(--n-gold-solid);
   border-radius: var(--radius-xs);
-  transition: border-color var(--duration-fast) var(--ease-standard),
-    background-color var(--duration-fast) var(--ease-standard);
+  transition:
+    transform 240ms cubic-bezier(0.23, 1, 0.32, 1),
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    box-shadow 240ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.stepCard:hover {
-  border-color: var(--n-border-medium);
-  background-color: var(--n-bg-elevated);
+@media (hover: hover) and (pointer: fine) {
+  .stepCard:hover {
+    transform: translateY(-3px);
+    border-color: var(--n-border-medium);
+    background-color: var(--n-bg-elevated);
+    box-shadow: 0 18px 36px -22px rgba(197, 155, 67, 0.32);
+  }
 }
 
 .stepNumber {
@@ -121,6 +129,7 @@
 }
 
 .partnerCard {
+  height: 100%;
   display: flex;
   flex-direction: column;
 }
@@ -133,6 +142,9 @@
   border-radius: var(--radius-xs);
   overflow: hidden;
   box-shadow: var(--n-shadow-card);
+  transition:
+    border-color 240ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 240ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .portrait {
@@ -142,6 +154,18 @@
   object-fit: cover;
   object-position: center 14%;
   filter: contrast(1.03) saturate(0.95);
+  transition: transform 520ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .partnerCard:hover .portraitFrame {
+    border-color: var(--n-border-strong);
+    box-shadow: 0 22px 46px -22px rgba(197, 155, 67, 0.32);
+  }
+
+  .partnerCard:hover .portrait {
+    transform: scale(1.028);
+  }
 }
 
 .portraitSheen {
@@ -377,6 +401,35 @@
 }
 
 /* Shared Overlays (Drawer + Modal) */
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
 .backdrop {
   position: fixed;
   inset: 0;
@@ -384,6 +437,7 @@
   background-color: rgba(0, 0, 0, 0.74);
   display: flex;
   justify-content: flex-end;
+  animation: backdropIn 220ms ease-out both;
 }
 
 .backdropCenter {
@@ -395,6 +449,7 @@
   align-items: center;
   justify-content: center;
   padding: 1rem;
+  animation: backdropIn 200ms ease-out both;
 }
 
 .drawer {
@@ -404,6 +459,7 @@
   border-left: 1px solid var(--n-border-medium);
   display: flex;
   flex-direction: column;
+  animation: drawerIn 320ms cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 
 .modal {
@@ -415,6 +471,7 @@
   box-shadow: var(--n-shadow-card);
   display: flex;
   flex-direction: column;
+  animation: modalIn 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 
 .overlayTop {

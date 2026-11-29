@@ -18,6 +18,10 @@
 }
 
 .visualCol {
+  min-width: 0;
+}
+
+.figure {
   margin: 0;
 }
 
@@ -40,19 +44,127 @@
   background: var(--n-gold-hairline);
 }
 
-.image {
+.mediaWrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1px;
+  background-color: var(--n-bg-deep);
+}
+
+.video {
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
-  border-radius: 1px;
 }
 
 .frameGlow {
   position: absolute;
-  inset: 0.55rem;
+  inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, transparent 58%, rgba(7, 8, 10, 0.42) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(7, 8, 10, 0.06) 0%,
+    transparent 52%,
+    rgba(7, 8, 10, 0.72) 100%
+  );
+}
+
+.hudBar {
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sceneStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.7rem;
+  background-color: rgba(7, 8, 10, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--n-border-subtle);
+  border-radius: var(--radius-xs);
+}
+
+@keyframes goldPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.liveDot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background-color: var(--n-text-gold-bright);
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+
+.liveDotActive {
+  animation: goldPulse 2.4s ease-in-out infinite;
+  box-shadow: 0 0 8px rgba(235, 212, 157, 0.85);
+}
+
+.sceneName {
+  font-size: var(--text-xs);
+  color: var(--n-text-display);
+  letter-spacing: 0.01em;
+}
+
+.reelToggle {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(7, 8, 10, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--n-border-medium);
+  border-radius: var(--radius-xs);
+  color: var(--n-text-gold-bright);
+  transition:
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.reelToggle:hover {
+  background-color: rgba(217, 184, 108, 0.18);
+}
+
+.reelToggle:active {
+  transform: scale(0.94);
+}
+
+.progressTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: rgba(217, 184, 108, 0.18);
+}
+
+.progressFill {
+  width: 100%;
+  height: 100%;
+  background: var(--n-gold-foil);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 250ms linear;
 }
 
 .caption {
@@ -83,12 +195,15 @@
   border-top: 1px solid var(--n-border-subtle);
 }
 
+.pillarItem {
+  border-bottom: 1px solid var(--n-border-subtle);
+}
+
 .pillar {
   display: flex;
   align-items: flex-start;
   gap: 1rem;
   padding-block: 1.25rem;
-  border-bottom: 1px solid var(--n-border-subtle);
 }
 
 .iconBox {
@@ -103,12 +218,24 @@
   border-radius: var(--radius-xs);
   color: var(--n-text-gold-bright);
   margin-top: 0.1rem;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pillarItem:hover .iconBox {
+    background-color: rgba(217, 184, 108, 0.18);
+    border-color: var(--n-border-strong);
+    box-shadow: 0 0 18px rgba(217, 184, 108, 0.24);
+  }
 }
 
 .pillarTitle {
   font-family: var(--font-sans);
-  font-size: 0.98rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 700;
   color: var(--n-text-display);
   margin-bottom: 0.35rem;
 }
@@ -121,6 +248,12 @@
 
 @media (min-width: 60rem) {
   .grid {
-    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liveDotActive {
+    animation: none;
   }
 }

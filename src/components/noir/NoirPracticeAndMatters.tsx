@@ -6,6 +6,7 @@ import {
   type LegalMatter,
   type PracticeArea,
 } from '../../data/firmData';
+import { Reveal } from './motion';
 import styles from './NoirPracticeAndMatters.module.css';
 
 interface NoirPracticeAndMattersProps {
@@ -33,16 +34,16 @@ export function NoirPracticeAndMatters({
     <>
       <section id="noir-linh-vuc" className={styles.practiceSection}>
         <div className="container">
-          <div className={styles.sectionHeader}>
+          <Reveal className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>Lĩnh vực hành nghề chuyên sâu</h2>
             <p className={styles.sectionLead}>
               Mỗi nhóm chuyên môn do một luật sư thành viên trực tiếp phụ trách, bảo đảm hồ sơ được
               xem xét chặt chẽ cả về quy định pháp luật lẫn hiệu quả thương mại thực tế.
             </p>
-          </div>
+          </Reveal>
 
           {/* Desktop Master-Detail */}
-          <div className={styles.desktopLayout}>
+          <Reveal delayMs={60} className={styles.desktopLayout}>
             <div
               className={styles.indexColumn}
               role="tablist"
@@ -69,10 +70,11 @@ export function NoirPracticeAndMatters({
             </div>
 
             <article
+              key={activePractice.id}
               id={`noir-panel-${activePractice.id}`}
               role="tabpanel"
               aria-labelledby={`noir-tab-${activePractice.id}`}
-              className={styles.detailPanel}
+              className={`${styles.detailPanel} ${styles.panelEnter}`}
             >
               <h3 className={styles.detailTitle}>{activePractice.title}</h3>
               <p className={styles.detailSummary}>{activePractice.summary}</p>
@@ -109,7 +111,7 @@ export function NoirPracticeAndMatters({
                 </button>
               </div>
             </article>
-          </div>
+          </Reveal>
 
           {/* Mobile Accordion */}
           <div className={styles.mobileAccordion}>
@@ -200,7 +202,7 @@ export function NoirPracticeAndMatters({
               <span>Kết quả pháp lý</span>
             </div>
 
-            <ul className={styles.ledgerBody}>
+            <ul key={filter} className={`${styles.ledgerBody} ${styles.panelEnter}`}>
               {visibleMatters.map((matter) => (
                 <li key={matter.id} className={styles.ledgerRow}>
                   <div className={`${styles.cellYear} tabular`}>{matter.year}</div>

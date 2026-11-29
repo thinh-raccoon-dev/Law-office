@@ -141,6 +141,10 @@
   filter: brightness(1.06);
 }
 
+.goldBtn:active {
+  transform: scale(0.975);
+}
+
 .goldBtn:hover::after {
   transform: translateX(125%);
 }

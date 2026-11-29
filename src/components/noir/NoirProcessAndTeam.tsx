@@ -9,6 +9,7 @@ import {
   type LegalInsight,
   type PartnerProfile,
 } from '../../data/firmData';
+import { Reveal } from './motion';
 import styles from './NoirProcessAndTeam.module.css';
 
 interface NoirProcessAndTeamProps {
@@ -57,15 +58,17 @@ export function NoirProcessAndTeam({ onRequestConsult }: NoirProcessAndTeamProps
           </div>
 
           <ol className={styles.processGrid}>
-            {PROCESS_STEPS.map((item) => (
-              <li key={item.step} className={styles.stepCard}>
-                <span className={`${styles.stepNumber} tabular`}>Bước {item.step}</span>
-                <h3 className={styles.stepTitle}>{item.title}</h3>
-                <p className={styles.stepDescription}>{item.description}</p>
-                <div className={styles.deliverable}>
-                  <span className={styles.deliverableLabel}>Tài liệu bàn giao</span>
-                  <p className={styles.deliverableText}>{item.deliverable}</p>
-                </div>
+            {PROCESS_STEPS.map((item, idx) => (
+              <li key={item.step}>
+                <Reveal delayMs={idx * 55} className={styles.stepCard}>
+                  <span className={`${styles.stepNumber} tabular`}>Bước {item.step}</span>
+                  <h3 className={styles.stepTitle}>{item.title}</h3>
+                  <p className={styles.stepDescription}>{item.description}</p>
+                  <div className={styles.deliverable}>
+                    <span className={styles.deliverableLabel}>Tài liệu bàn giao</span>
+                    <p className={styles.deliverableText}>{item.deliverable}</p>
+                  </div>
+                </Reveal>
               </li>
             ))}
           </ol>
@@ -84,45 +87,47 @@ export function NoirProcessAndTeam({ onRequestConsult }: NoirProcessAndTeamProps
           </div>
 
           <ul className={styles.teamGrid}>
-            {PARTNERS.map((partner) => (
-              <li key={partner.id} className={styles.partnerCard}>
-                <div className={styles.portraitFrame}>
-                  <img
-                    src={partner.photo}
-                    alt={partner.photoAlt}
-                    width={600}
-                    height={750}
-                    loading="lazy"
-                    className={styles.portrait}
-                  />
-                  <div className={styles.portraitSheen} aria-hidden="true" />
-                </div>
+            {PARTNERS.map((partner, idx) => (
+              <li key={partner.id}>
+                <Reveal delayMs={idx * 70} className={styles.partnerCard}>
+                  <div className={styles.portraitFrame}>
+                    <img
+                      src={partner.photo}
+                      alt={partner.photoAlt}
+                      width={600}
+                      height={750}
+                      loading="lazy"
+                      className={styles.portrait}
+                    />
+                    <div className={styles.portraitSheen} aria-hidden="true" />
+                  </div>
 
-                <div className={styles.partnerBody}>
-                  <h3 className={styles.partnerName}>{partner.name}</h3>
-                  <p className={styles.partnerRole}>{partner.role}</p>
+                  <div className={styles.partnerBody}>
+                    <h3 className={styles.partnerName}>{partner.name}</h3>
+                    <p className={styles.partnerRole}>{partner.role}</p>
 
-                  <dl className={styles.metaList}>
-                    <div className={styles.metaRow}>
-                      <dt>Chuyên môn</dt>
-                      <dd>{partner.specialty}</dd>
-                    </div>
-                    <div className={styles.metaRow}>
-                      <dt>Hành nghề</dt>
-                      <dd>
-                        {partner.barInfo} ({partner.experienceYears})
-                      </dd>
-                    </div>
-                  </dl>
+                    <dl className={styles.metaList}>
+                      <div className={styles.metaRow}>
+                        <dt>Chuyên môn</dt>
+                        <dd>{partner.specialty}</dd>
+                      </div>
+                      <div className={styles.metaRow}>
+                        <dt>Hành nghề</dt>
+                        <dd>
+                          {partner.barInfo} ({partner.experienceYears})
+                        </dd>
+                      </div>
+                    </dl>
 
-                  <button
-                    type="button"
-                    className={styles.goldTextLink}
-                    onClick={() => setSelectedPartner(partner)}
-                  >
-                    Xem hồ sơ chi tiết
-                  </button>
-                </div>
+                    <button
+                      type="button"
+                      className={styles.goldTextLink}
+                      onClick={() => setSelectedPartner(partner)}
+                    >
+                      Xem hồ sơ chi tiết
+                    </button>
+                  </div>
+                </Reveal>
               </li>
             ))}
           </ul>

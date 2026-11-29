@@ -12,20 +12,40 @@
   pointer-events: none;
 }
 
+@keyframes hallBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
 .hallImg {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  opacity: 0.34;
+  opacity: 0.36;
+  animation: hallBreathe 24s ease-in-out infinite;
+  will-change: transform;
 }
 
 .hallOverlay {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(640px 420px at 26% 18%, rgba(217, 184, 108, 0.14), transparent 70%),
-    linear-gradient(180deg, rgba(12, 14, 18, 0.88) 0%, rgba(7, 8, 10, 0.82) 50%, #07080a 100%);
+    radial-gradient(640px 420px at 26% 18%, rgba(217, 184, 108, 0.16), transparent 70%),
+    linear-gradient(180deg, rgba(12, 14, 18, 0.88) 0%, rgba(7, 8, 10, 0.8) 50%, #07080a 100%);
+}
+
+.dustCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .consultContent {
@@ -313,14 +333,38 @@
   background: var(--n-gold-foil);
   color: var(--n-text-on-gold);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 700;
   border-radius: var(--radius-xs);
   box-shadow: var(--n-shadow-gold);
-  transition: filter var(--duration-fast) var(--ease-standard);
+  transition:
+    transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
+    filter var(--duration-fast) var(--ease-standard);
+}
+
+.submitBtn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 252, 240, 0.55) 50%,
+    transparent 80%
+  );
+  transform: translateX(-125%);
+  transition: transform 520ms var(--ease-standard);
 }
 
 .submitBtn:hover {
   filter: brightness(1.07);
+}
+
+.submitBtn:hover::after {
+  transform: translateX(125%);
+}
+
+.submitBtn:active {
+  transform: scale(0.98);
 }
 
 /* Confirmation */
