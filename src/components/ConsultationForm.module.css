@@ -1,0 +1,303 @@
+.section {
+  border-top: 1px solid var(--color-border-on-authority);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.infoColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  font-size: var(--text-h2);
+  line-height: var(--leading-heading);
+  letter-spacing: -0.02em;
+  color: var(--color-text-on-authority);
+  max-width: 18ch;
+}
+
+.lead {
+  margin-top: 1.15rem;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-on-authority-secondary);
+  max-width: 50ch;
+}
+
+.contactBlocks {
+  margin-top: 2.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border-on-authority);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.contactItem svg {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: var(--color-text-on-authority-muted);
+}
+
+.contactLabel {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-text-on-authority-muted);
+  margin-bottom: 0.2rem;
+}
+
+.contactLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-text-on-authority);
+}
+
+.contactLinks a:hover,
+.contactValue:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.separator {
+  color: var(--color-text-on-authority-muted);
+}
+
+.contactValue {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-text-on-authority);
+}
+
+.officeList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.privacyBanner {
+  margin-top: 2rem;
+  padding: 1.15rem 1.25rem;
+  background-color: var(--color-bg-authority-inset);
+  border: 1px solid var(--color-border-on-authority);
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.privacyBanner svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--color-text-on-authority-secondary);
+}
+
+.privacyBanner p {
+  font-size: var(--text-xs);
+  line-height: var(--leading-body);
+  color: var(--color-text-on-authority-secondary);
+}
+
+/* White document form surface */
+.formPanel {
+  background-color: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  padding: clamp(1.5rem, 3.2vw, 2.5rem);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.formHeader {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.formTitle {
+  font-size: var(--text-h3);
+  line-height: var(--leading-heading);
+  color: var(--color-text-primary);
+}
+
+.formHint {
+  margin-top: 0.3rem;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-strong);
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.segmentBtn {
+  min-height: 2.75rem;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-strong);
+  background-color: var(--color-bg-canvas);
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.segmentBtn + .segmentBtn {
+  border-left: 1px solid var(--color-border-strong);
+}
+
+.segmentActive {
+  background-color: var(--color-accent-solid);
+  color: var(--color-text-on-authority);
+}
+
+/* 1rem (16px) floor prevents iOS Safari auto-zoom on inputs */
+.input,
+.select,
+.textarea {
+  width: 100%;
+  font-size: 1rem;
+  line-height: 1.45;
+  padding: 0.7rem 0.85rem;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-canvas);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--color-accent-solid);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 6.5rem;
+}
+
+.inputError {
+  border-color: var(--color-error-text);
+  background-color: var(--color-error-bg);
+}
+
+.errorText {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-error-text);
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.checkbox {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+  accent-color: var(--color-accent-solid);
+}
+
+.submitBtn {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+/* Confirmation state */
+.confirmation {
+  padding: 1.25rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.confirmIcon {
+  color: var(--color-success-text);
+}
+
+.confirmTitle {
+  font-size: 1.5rem;
+  line-height: var(--leading-heading);
+  color: var(--color-text-primary);
+}
+
+.confirmText {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text-strong);
+}
+
+.confirmSubtext {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--color-text-secondary);
+  padding: 1rem 1.15rem;
+  background-color: var(--color-success-bg);
+  border: 1px solid var(--color-success-border);
+  border-radius: var(--radius-xs);
+}
+
+@media (min-width: 36rem) {
+  .twoCol {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 62rem) {
+  .layout {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  }
+}

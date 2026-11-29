@@ -1,0 +1,273 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(3.5rem, 7vw, 6.25rem);
+  padding-bottom: clamp(3rem, 5.5vw, 4.75rem);
+  background-color: var(--n-bg-deep);
+  border-bottom: 1px solid var(--n-border-subtle);
+}
+
+.backdropMedia {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.backdropImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0.74;
+  filter: contrast(1.06) saturate(0.95);
+}
+
+/* Layered obsidian reading scrim — strong contrast on text column, golden courtroom breathes on right */
+.vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      95deg,
+      rgba(7, 8, 10, 0.94) 0%,
+      rgba(7, 8, 10, 0.8) 42%,
+      rgba(7, 8, 10, 0.26) 74%,
+      rgba(7, 8, 10, 0.44) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(7, 8, 10, 0.36) 0%,
+      rgba(7, 8, 10, 0.1) 38%,
+      rgba(7, 8, 10, 0.9) 92%,
+      #0c0e12 100%
+    );
+}
+
+/* Volumetric golden courtroom light shafts */
+@keyframes beamDrift {
+  0%,
+  100% {
+    opacity: 0.36;
+    transform: translate3d(0, 0, 0) rotate(-24deg);
+  }
+  50% {
+    opacity: 0.56;
+    transform: translate3d(-1.5%, 1%, 0) rotate(-22.5deg);
+  }
+}
+
+.lightBeamPrimary {
+  position: absolute;
+  top: -28%;
+  right: 8%;
+  width: 34%;
+  height: 165%;
+  background: linear-gradient(
+    90deg,
+    rgba(246, 235, 208, 0) 0%,
+    rgba(217, 184, 108, 0.16) 45%,
+    rgba(246, 235, 208, 0.22) 55%,
+    rgba(217, 184, 108, 0) 100%
+  );
+  transform: rotate(-24deg);
+  animation: beamDrift 11s ease-in-out infinite;
+}
+
+.lightBeamSecondary {
+  position: absolute;
+  top: -20%;
+  right: 26%;
+  width: 16%;
+  height: 150%;
+  background: linear-gradient(
+    90deg,
+    rgba(217, 184, 108, 0) 0%,
+    rgba(235, 212, 157, 0.12) 50%,
+    rgba(217, 184, 108, 0) 100%
+  );
+  transform: rotate(-24deg);
+  animation: beamDrift 15s ease-in-out infinite reverse;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.copy {
+  max-width: 41rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.goldAccentRule {
+  width: 4rem;
+  height: 2px;
+  background: var(--n-gold-foil);
+  margin-bottom: 1.75rem;
+}
+
+.headline {
+  font-size: clamp(2.35rem, 4vw, 3.65rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--n-text-display);
+  max-width: 18ch;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.45);
+}
+
+.lead {
+  margin-top: 1.5rem;
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+  color: var(--n-text-primary);
+  max-width: 54ch;
+}
+
+.ctaRow {
+  margin-top: 2.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.goldPrimaryBtn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.1rem;
+  padding: 0.8rem 1.65rem;
+  background: var(--n-gold-foil);
+  color: var(--n-text-on-gold);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  border-radius: var(--radius-xs);
+  box-shadow: var(--n-shadow-gold);
+  transition: filter var(--duration-fast) var(--ease-standard);
+}
+
+.goldPrimaryBtn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 252, 240, 0.55) 50%,
+    transparent 80%
+  );
+  transform: translateX(-125%);
+  transition: transform 520ms var(--ease-standard);
+}
+
+.goldPrimaryBtn:hover {
+  filter: brightness(1.06);
+}
+
+.goldPrimaryBtn:hover::after {
+  transform: translateX(125%);
+}
+
+.goldOutlineBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.1rem;
+  padding: 0.8rem 1.45rem;
+  background-color: rgba(12, 14, 18, 0.62);
+  backdrop-filter: blur(8px);
+  color: var(--n-text-display);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  border: 1px solid var(--n-border-medium);
+  border-radius: var(--radius-xs);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.goldOutlineBtn:hover {
+  border-color: var(--n-border-strong);
+  background-color: rgba(217, 184, 108, 0.12);
+  color: var(--n-text-gold-bright);
+}
+
+.assurance {
+  margin-top: 1.65rem;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: var(--n-text-secondary);
+  max-width: 48ch;
+}
+
+.assurance svg {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  color: var(--n-text-gold);
+}
+
+.credentials {
+  position: relative;
+  margin: clamp(3.25rem, 6vw, 5.25rem) 0 0;
+  padding-top: 2.25rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+.credentials::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--n-gold-hairline);
+}
+
+.credentialItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.credentialValue {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 2.8vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  background: var(--n-gold-foil);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.credentialLabel {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--n-text-secondary);
+  max-width: 34ch;
+}
+
+@media (min-width: 54rem) {
+  .credentials {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightBeamPrimary,
+  .lightBeamSecondary {
+    animation: none;
+  }
+}

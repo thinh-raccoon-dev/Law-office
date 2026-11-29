@@ -1,0 +1,30 @@
+.cursorLight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(242, 222, 168, 0.22) 0%,
+    rgba(217, 184, 108, 0.09) 42%,
+    rgba(197, 155, 67, 0) 72%
+  );
+  transform: translate3d(-999px, -999px, 0);
+  transition: opacity 220ms ease;
+  will-change: transform, opacity;
+}
+
+.cursorLightVisible {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursorLight {
+    display: none;
+  }
+}

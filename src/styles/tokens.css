@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Design Tokens — Văn phòng Luật sư An Thịnh & Cộng sự
+   Palette: Crisp Archival White + Cool Mineral Stone + Sovereign Oxford Blue
+   Discipline: Primitives defined once here; components consume semantic tokens only.
+   ========================================================================== */
+
+:root {
+  /* --- Primitive Neutral Ramp (Cool Architectural Slate) --- */
+  --neutral-0: #ffffff;
+  --neutral-50: #f7f8fa;
+  --neutral-100: #eef1f5;
+  --neutral-200: #dce2ea;
+  --neutral-300: #bfc9d6;
+  --neutral-500: #556274;
+  --neutral-700: #2c3747;
+  --neutral-900: #111924;
+
+  /* --- Primitive Institutional Accent Ramp (Sovereign Oxford Slate-Blue) --- */
+  --oxford-50: #f0f4f9;
+  --oxford-100: #dce6f2;
+  --oxford-300: #9eb2c9;
+  --oxford-200: #c8d4e3;
+  --oxford-600: #244b7a;
+  --oxford-700: #1b3b66;
+  --oxford-800: #122a4a;
+  --oxford-900: #0c1e36;
+  --oxford-950: #081526;
+
+  /* --- Primitive Status Ramps (Form validation & confirmation only) --- */
+  --crimson-50: #fdf4f4;
+  --crimson-200: #efcaca;
+  --crimson-700: #9e2a2b;
+  --crimson-300: #f0a8a9;
+
+  --emerald-50: #f1f8f5;
+  --emerald-200: #bfe0d1;
+  --emerald-700: #1d5c42;
+
+  /* --- Semantic Surface Tokens --- */
+  --color-bg-canvas: var(--neutral-0);
+  --color-bg-subtle: var(--neutral-50);
+  --color-bg-muted: var(--neutral-100);
+  --color-bg-authority: var(--oxford-900);
+  --color-bg-authority-inset: var(--oxford-950);
+  --color-bg-accent-tint: var(--oxford-50);
+
+  /* --- Semantic Text Tokens --- */
+  --color-text-primary: var(--neutral-900);
+  --color-text-strong: var(--neutral-700);
+  --color-text-secondary: var(--neutral-500);
+  --color-text-on-authority: var(--neutral-0);
+  --color-text-on-authority-secondary: var(--oxford-200);
+  --color-text-on-authority-muted: var(--oxford-300);
+
+  /* --- Semantic Accent & Interactive Tokens --- */
+  --color-accent-solid: var(--oxford-800);
+  --color-accent-solid-hover: var(--oxford-900);
+  --color-accent-link: var(--oxford-700);
+  --color-accent-link-hover: var(--oxford-900);
+  --color-accent-border: var(--oxford-100);
+  --color-focus-ring: var(--oxford-600);
+
+  /* --- Semantic Border Tokens --- */
+  --color-border-subtle: var(--neutral-200);
+  --color-border-strong: var(--neutral-300);
+  --color-border-on-authority: var(--oxford-700);
+
+  /* --- Semantic Status Tokens --- */
+  --color-error-bg: var(--crimson-50);
+  --color-error-border: var(--crimson-200);
+  --color-error-text: var(--crimson-700);
+  --color-error-on-authority: var(--crimson-300);
+
+  --color-success-bg: var(--emerald-50);
+  --color-success-border: var(--emerald-200);
+  --color-success-text: var(--emerald-700);
+
+  /* --- Typography (Times New Roman across entire site) --- */
+  --font-serif: 'Times New Roman', Times, serif;
+  --font-sans: 'Times New Roman', Times, serif;
+
+  /* Type Scale (rem — optically calibrated for Times New Roman) */
+  --text-display: clamp(2.35rem, 3.8vw, 3.5rem);
+  --text-h2: clamp(1.85rem, 2.6vw, 2.45rem);
+  --text-h3: clamp(1.3rem, 1.55vw, 1.5rem);
+  --text-lead: clamp(1.125rem, 1.3vw, 1.225rem);
+  --text-body: 1.0625rem;
+  --text-sm: 0.96875rem;
+  --text-xs: 0.875rem;
+
+  /* Unitless Line Heights */
+  --leading-display: 1.14;
+  --leading-heading: 1.24;
+  --leading-snug: 1.44;
+  --leading-body: 1.65;
+
+  /* --- Spacing & Layout --- */
+  --container-max: 75rem; /* 1200px */
+  --container-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-py: clamp(4.25rem, 7vw, 6.5rem);
+  --header-height: 4.75rem;
+
+  /* --- Radii (Restrained architectural geometry) --- */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  /* --- Elevation (Border-first; shadow reserved for modal/drawer overlays) --- */
+  --shadow-overlay: 0 24px 64px -16px rgba(8, 21, 38, 0.28);
+
+  /* --- Motion --- */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+}

@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Noir & Metallic Gold Design Tokens — Edition 2 (Courtroom Authority)
+   Scoped strictly to .noir-edition so Edition 1 remains completely untouched.
+   ========================================================================== */
+
+.noir-edition {
+  /* --- Primitive Obsidian & Black Marble Ramp --- */
+  --noir-950: #07080a;
+  --noir-900: #0c0e12;
+  --noir-850: #12151b;
+  --noir-800: #181c24;
+  --noir-750: #20252f;
+  --noir-700: #2b313d;
+  --noir-400: #8f96a3;
+  --noir-300: #b2b8c2;
+  --noir-100: #e7e3da;
+  --noir-0: #f8f5ee;
+
+  /* --- Primitive Metallic Champagne-Gold Ramp --- */
+  --gold-100: #f6ebd0;
+  --gold-200: #ebd49d;
+  --gold-300: #d9b86c;
+  --gold-400: #c59b43;
+  --gold-500: #a47c2d;
+  --gold-700: #5c451a;
+
+  /* --- Primitive Status Ramps (High contrast on dark obsidian) --- */
+  --noir-err-bg: #261214;
+  --noir-err-border: #6e2d32;
+  --noir-err-text: #f3a4a8;
+
+  --noir-ok-bg: #0f241c;
+  --noir-ok-border: #28634a;
+  --noir-ok-text: #94dfbe;
+
+  /* --- Semantic Surfaces --- */
+  --n-bg-canvas: var(--noir-900);
+  --n-bg-deep: var(--noir-950);
+  --n-bg-surface: var(--noir-850);
+  --n-bg-elevated: var(--noir-800);
+  --n-bg-hover: var(--noir-750);
+
+  /* --- Semantic Text --- */
+  --n-text-display: var(--noir-0);
+  --n-text-primary: var(--noir-100);
+  --n-text-secondary: var(--noir-300);
+  --n-text-muted: var(--noir-400);
+  --n-text-gold: var(--gold-300);
+  --n-text-gold-bright: var(--gold-200);
+  --n-text-on-gold: var(--noir-950);
+
+  /* --- Semantic Metallic Gold Accents & Borders --- */
+  --n-gold-solid: var(--gold-400);
+  --n-gold-solid-hover: var(--gold-300);
+  --n-gold-foil: linear-gradient(
+    120deg,
+    #9f782b 0%,
+    #d6b365 34%,
+    #f5e8c8 50%,
+    #c69c45 68%,
+    #8c6721 100%
+  );
+  --n-gold-hairline: linear-gradient(
+    90deg,
+    rgba(197, 155, 67, 0) 0%,
+    rgba(197, 155, 67, 0.45) 22%,
+    rgba(246, 235, 208, 0.78) 50%,
+    rgba(197, 155, 67, 0.45) 78%,
+    rgba(197, 155, 67, 0) 100%
+  );
+  --n-border-subtle: rgba(217, 184, 108, 0.16);
+  --n-border-medium: rgba(217, 184, 108, 0.34);
+  --n-border-strong: rgba(235, 212, 157, 0.56);
+  --n-border-neutral: var(--noir-700);
+  --n-focus-ring: var(--gold-200);
+
+  /* --- Lighting & Elevation --- */
+  --n-glow-soft: rgba(217, 184, 108, 0.12);
+  --n-glow-strong: rgba(217, 184, 108, 0.22);
+  --n-shadow-card: 0 24px 60px -24px rgba(0, 0, 0, 0.72);
+  --n-shadow-gold: 0 12px 34px -12px rgba(197, 155, 67, 0.34);
+
+  background-color: var(--n-bg-canvas);
+  color: var(--n-text-primary);
+  min-height: 100vh;
+}
+
+.noir-edition :focus-visible {
+  outline: 2px solid var(--n-focus-ring);
+  outline-offset: 3px;
+}
+
+.noir-edition ::selection {
+  background-color: rgba(197, 155, 67, 0.35);
+  color: var(--n-text-display);
+}

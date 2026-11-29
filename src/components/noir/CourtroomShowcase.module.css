@@ -1,0 +1,126 @@
+.section {
+  position: relative;
+  padding-block: var(--section-py);
+  background: radial-gradient(
+      900px 420px at 18% 24%,
+      rgba(197, 155, 67, 0.08),
+      transparent 70%
+    ),
+    var(--n-bg-canvas);
+  border-bottom: 1px solid var(--n-border-subtle);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.25rem, 5vw, 4.25rem);
+  align-items: center;
+}
+
+.visualCol {
+  margin: 0;
+}
+
+.frame {
+  position: relative;
+  padding: 0.55rem;
+  background-color: var(--n-bg-deep);
+  border: 1px solid var(--n-border-medium);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--n-shadow-card);
+}
+
+.frame::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: var(--n-gold-hairline);
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 1px;
+}
+
+.frameGlow {
+  position: absolute;
+  inset: 0.55rem;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 58%, rgba(7, 8, 10, 0.42) 100%);
+}
+
+.caption {
+  margin-top: 0.85rem;
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: var(--n-text-muted);
+}
+
+.title {
+  font-size: var(--text-h2);
+  line-height: var(--leading-heading);
+  letter-spacing: -0.02em;
+  color: var(--n-text-display);
+  max-width: 20ch;
+}
+
+.lead {
+  margin-top: 1rem;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--n-text-secondary);
+  max-width: 54ch;
+}
+
+.pillars {
+  margin-top: 2rem;
+  border-top: 1px solid var(--n-border-subtle);
+}
+
+.pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--n-border-subtle);
+}
+
+.iconBox {
+  width: 2.4rem;
+  height: 2.4rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(217, 184, 108, 0.08);
+  border: 1px solid var(--n-border-medium);
+  border-radius: var(--radius-xs);
+  color: var(--n-text-gold-bright);
+  margin-top: 0.1rem;
+}
+
+.pillarTitle {
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--n-text-display);
+  margin-bottom: 0.35rem;
+}
+
+.pillarDesc {
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  color: var(--n-text-secondary);
+}
+
+@media (min-width: 60rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  }
+}
